@@ -10,6 +10,9 @@ const PAGES = [
 
 for (const [nom, url] of PAGES) {
   test(`aucune violation d'accessibilité sérieuse ou critique — ${nom}`, async ({ page }) => {
+    // axe-core est lent sur les pages riches (témoignages, grille médias) :
+    // timeout local à 60 s au lieu des 30 s globales.
+    test.setTimeout(60000);
     await page.goto(url);
 
     const resultat = await new AxeBuilder({ page })
